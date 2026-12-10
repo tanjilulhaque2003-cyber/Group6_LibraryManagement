@@ -1,0 +1,56 @@
+digraph ER {
+  graph [rankdir=LR, splines=spline, nodesep=0.6, ranksep=1.1, bgcolor="white", pad=0.3];
+  node [shape=plaintext, fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10, color="#555555", arrowhead=crow, arrowtail=tee, dir=both];
+
+  subgraph cluster_catalog { label="catalog app"; fontname="Helvetica-Bold"; fontsize=13; style="rounded,dashed"; color="#1f4e79";
+  Category [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="5">
+    <tr><td bgcolor="#1f4e79"><font color="white"><b>Category</b></font></td></tr>
+    <tr><td align="left"><b>PK</b> id : int</td></tr>
+    <tr><td align="left">name : varchar(100) UNIQUE</td></tr>
+    <tr><td align="left">description : text</td></tr></table>>];
+  Author [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="5">
+    <tr><td bgcolor="#1f4e79"><font color="white"><b>Author</b></font></td></tr>
+    <tr><td align="left"><b>PK</b> id : int</td></tr>
+    <tr><td align="left">name : varchar(150)</td></tr>
+    <tr><td align="left">country : varchar(80)</td></tr>
+    <tr><td align="left">bio : text</td></tr>
+    <tr><td align="left">photo : image</td></tr></table>>];
+  Book [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="5">
+    <tr><td bgcolor="#1f4e79"><font color="white"><b>Book</b></font></td></tr>
+    <tr><td align="left"><b>PK</b> id : int</td></tr>
+    <tr><td align="left">title : varchar(200)</td></tr>
+    <tr><td align="left"><b>FK</b> author_id → Author</td></tr>
+    <tr><td align="left"><b>FK</b> category_id → Category</td></tr>
+    <tr><td align="left">isbn : varchar(13) UNIQUE</td></tr>
+    <tr><td align="left">published_year : int</td></tr>
+    <tr><td align="left">total_copies : int</td></tr>
+    <tr><td align="left">description : text</td></tr>
+    <tr><td align="left">cover : image</td></tr>
+    <tr><td align="left">added_on : datetime</td></tr></table>>];
+  }
+  subgraph cluster_circ { label="circulation app"; labelloc=b; fontname="Helvetica-Bold"; fontsize=13; style="rounded,dashed"; color="#b07316";
+  BorrowRecord [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="5">
+    <tr><td bgcolor="#b07316"><font color="white"><b>BorrowRecord</b></font></td></tr>
+    <tr><td align="left"><b>PK</b> id : int</td></tr>
+    <tr><td align="left"><b>FK</b> book_id → Book</td></tr>
+    <tr><td align="left"><b>FK</b> member_id → Member</td></tr>
+    <tr><td align="left">borrow_date : date</td></tr>
+    <tr><td align="left">due_date : date</td></tr>
+    <tr><td align="left">return_date : date (null)</td></tr>
+    <tr><td align="left">note : varchar(200)</td></tr></table>>];
+  Member [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="5">
+    <tr><td bgcolor="#b07316"><font color="white"><b>Member</b></font></td></tr>
+    <tr><td align="left"><b>PK</b> id : int</td></tr>
+    <tr><td align="left">name : varchar(150)</td></tr>
+    <tr><td align="left">member_id : varchar(20) UNIQUE</td></tr>
+    <tr><td align="left">member_type : varchar(10)</td></tr>
+    <tr><td align="left">email : email UNIQUE</td></tr>
+    <tr><td align="left">phone : varchar(20)</td></tr>
+    <tr><td align="left">joined_on : date</td></tr></table>>];
+  }
+  Author -> Book [label="writes  1 : N"];
+  Category -> Book [label="groups  1 : N"];
+  Book -> BorrowRecord [label="lent in  1 : N"];
+  Member -> BorrowRecord [label="borrows  1 : N"];
+}
