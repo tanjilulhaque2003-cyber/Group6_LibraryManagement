@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}{{ book.title }}{% endblock %}
+{% block content %}
+<nav aria-label="breadcrumb"><ol class="breadcrumb">
+  <li class="breadcrumb-item"><a href="{% url 'book_list' %}">Books</a></li>
+  <li class="breadcrumb-item active">{{ book.title }}</li>
+</ol></nav>
+
+<div class="row g-4">
+  <div class="col-md-4 col-lg-3">
+    {% if book.cover %}
+      <img src="{{ book.cover.url }}" class="book-cover-lg" alt="Cover of {{ book.title }}">
+    {% else %}
+      <img src="{% static 'img/no-cover.svg' %}" class="book-cover-lg" alt="No cover">
+    {% endif %}
+  </div>
+  <div class="col-md-8 col-lg-9">
+    <h1 class="h2 mb-1">{{ book.title }}</h1>
+    <p class="text-muted mb-3">by <a href="{{ book.author.get_absolute_url }}">{{ book.author.name }}</a></p>
+
+    <div class="d-flex flex-wrap gap-2 mb-3">
+      {% if book.category %}<span class="badge badge-soft-info">{{ book.category.name }}</span>{% endif %}
+      {% if book.available_copies %}
+        <span class="badge badge-soft-success">{{ book.available_copies }} of {{ book.total_copies }} available</span>
+      {% else %}
+        <span class="badge badge-soft-danger">All {{ book.total_copies }} copies on loan</span>
+      {% endif %}
+    </div>
+
+    <table class="table table-sm w-auto mb-3">
+      <tr><th class="pe-4 text-muted fw-normal">ISBN</th><td>{{ book.isbn }}</td></tr>
+      <tr><th class="pe-4 text-muted fw-normal">Published</th><td>{{ book.published_year }}</td></tr>
+      <tr><th class="pe-4 text-muted fw-normal">Added</th><td>{{ book.added_on|date:"d M Y" }}</td></tr>
+    </table>
+
+    {% if book.description %}<p>{{ book.description|linebreaksbr }}</p>{% endif %}
+
+    {% if user.is_authenticated %}
+    <div class="d-flex flex-wrap gap-2 mt-3">
+      {% if book.available_copies %}
+        <a href="{% url 'borrow_create' %}?book={{ book.pk }}" class="btn btn-brand"><i class="bi bi-box-arrow-up-right me-1"></i>Issue this book</a>
+      {% endif %}
+      <a href="{% url 'book_update' book.pk %}" class="btn btn-outline-primary"><i class="bi bi-pencil me-1"></i>Edit</a>
+      <a href="{% url 'book_delete' book.pk %}" class="btn btn-outline-danger"><i class="bi bi-trash me-1"></i>Delete</a>
+    </div>
+    {% endif %}
+
+    <h2 class="h5 mt-5 mb-3">Borrowing history</h2>
+    {% if history %}
+      <div class="table-responsive">
+      <table class="table align-middle bg-white shadow-sm rounded">
+        <thead><tr><th>Member</th><th>Borrowed</th><th>Due</th><th>Returned</th><th>Status</th></tr></thead>
+        <tbody>
+        {% for r in history %}
+          <tr>
+            <td><a href="{{ r.member.get_absolute_url }}">{{ r.member.name }}</a></td>
+            <td>{{ r.borrow_date|date:"d M Y" }}</td>
+            <td>{{ r.due_date|date:"d M Y" }}</td>
+            <td>{{ r.return_date|date:"d M Y"|default:"—" }}</td>
+            <td>{% include "circulation/_status_badge.html" %}</td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+      </div>
+    {% else %}
+      <p class="text-muted">This book has not been borrowed yet.</p>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

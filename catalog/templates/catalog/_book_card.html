@@ -1,0 +1,14 @@
+{% load static %}
+<a href="{{ book.get_absolute_url }}" class="text-decoration-none text-reset">
+  <div class="card book-card shadow-sm">
+    {% if book.cover %}
+      <img src="{{ book.cover.url }}" class="book-cover" alt="Cover of {{ book.title }}">
+    {% else %}
+      <img src="{% static 'img/no-cover.svg' %}" class="book-cover" alt="No cover">
+    {% endif %}
+    <div class="card-body p-2">
+      <div class="fw-semibold small text-truncate" title="{{ book.title }}">{{ book.title }}</div>
+      <div class="text-muted small text-truncate">{{ book.author.name }}</div>
+    </div>
+  </div>
+</a>

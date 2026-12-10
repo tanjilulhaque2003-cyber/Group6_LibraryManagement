@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Borrowing{% endblock %}
+{% block content %}
+<div class="page-header">
+  <h1><i class="bi bi-arrow-left-right me-2"></i>Borrow records</h1>
+  {% if user.is_authenticated %}
+    <a href="{% url 'borrow_create' %}" class="btn btn-brand"><i class="bi bi-box-arrow-up-right me-1"></i>Issue a book</a>
+  {% endif %}
+</div>
+<ul class="nav nav-pills mb-3">
+  <li class="nav-item"><a class="nav-link {% if not status %}active{% endif %}" href="?">All</a></li>
+  <li class="nav-item"><a class="nav-link {% if status == 'active' %}active{% endif %}" href="?status=active">On loan</a></li>
+  <li class="nav-item"><a class="nav-link {% if status == 'overdue' %}active{% endif %}" href="?status=overdue">Overdue</a></li>
+  <li class="nav-item"><a class="nav-link {% if status == 'returned' %}active{% endif %}" href="?status=returned">Returned</a></li>
+</ul>
+<div class="card shadow-sm">
+  <div class="table-responsive">
+    <table class="table table-hover align-middle mb-0">
+      <thead><tr><th>Book</th><th>Member</th><th>Borrowed</th><th>Due</th><th>Returned</th><th>Status</th><th></th></tr></thead>
+      <tbody>
+      {% for r in records %}
+        <tr>
+          <td><a href="{{ r.book.get_absolute_url }}" class="text-decoration-none">{{ r.book.title }}</a></td>
+          <td><a href="{{ r.member.get_absolute_url }}" class="text-decoration-none">{{ r.member.name }}</a></td>
+          <td class="small">{{ r.borrow_date|date:"d M Y" }}</td>
+          <td class="small">{{ r.due_date|date:"d M Y" }}</td>
+          <td class="small">{{ r.return_date|date:"d M Y"|default:"—" }}</td>
+          <td>{% include "circulation/_status_badge.html" %}</td>
+          <td class="text-end">
+            {% if user.is_authenticated and not r.is_returned %}
+            <form method="post" action="{% url 'borrow_return' r.pk %}">{% csrf_token %}
+              <input type="hidden" name="next" value="{{ request.get_full_path }}">
+              <button class="btn btn-sm btn-outline-success">Mark returned</button>
+            </form>
+            {% endif %}
+          </td>
+        </tr>
+      {% empty %}
+        <tr><td colspan="7" class="text-muted text-center py-4">No records.</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

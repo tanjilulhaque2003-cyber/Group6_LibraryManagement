@@ -1,0 +1,1 @@
+{% if r.is_returned %}<span class="badge badge-soft-success">Returned</span>{% elif r.is_overdue %}<span class="badge badge-soft-danger">Overdue</span>{% else %}<span class="badge badge-soft-warning">Borrowed</span>{% endif %}

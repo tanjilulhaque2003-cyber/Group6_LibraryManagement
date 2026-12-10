@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Members{% endblock %}
+{% block content %}
+<div class="page-header">
+  <h1><i class="bi bi-people me-2"></i>Members</h1>
+  {% if user.is_authenticated %}
+    <a href="{% url 'member_create' %}" class="btn btn-brand"><i class="bi bi-person-plus me-1"></i>Register member</a>
+  {% endif %}
+</div>
+<form method="get" class="mb-3" style="max-width:420px">
+  <div class="input-group">
+    <input class="form-control" type="search" name="q" value="{{ query }}" placeholder="Search name, ID or email">
+    <button class="btn btn-outline-primary"><i class="bi bi-search"></i></button>
+  </div>
+</form>
+<div class="card shadow-sm">
+  <div class="table-responsive">
+    <table class="table table-hover align-middle mb-0">
+      <thead><tr><th>Name</th><th>Member ID</th><th>Type</th><th>Email</th><th>Joined</th><th class="text-center">Books out</th></tr></thead>
+      <tbody>
+      {% for m in members %}
+        <tr>
+          <td><a href="{{ m.get_absolute_url }}" class="fw-semibold text-decoration-none">{{ m.name }}</a></td>
+          <td>{{ m.member_id }}</td>
+          <td><span class="badge badge-soft-info">{{ m.get_member_type_display }}</span></td>
+          <td class="small">{{ m.email }}</td>
+          <td class="small">{{ m.joined_on|date:"d M Y" }}</td>
+          <td class="text-center">{{ m.active }}</td>
+        </tr>
+      {% empty %}
+        <tr><td colspan="6" class="text-muted text-center py-4">No members found.</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

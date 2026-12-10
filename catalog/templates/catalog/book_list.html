@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}Books{% endblock %}
+{% block content %}
+<div class="page-header">
+  <h1><i class="bi bi-book me-2"></i>Books</h1>
+  {% if user.is_authenticated %}
+    <a href="{% url 'book_create' %}" class="btn btn-brand"><i class="bi bi-plus-lg me-1"></i>Add book</a>
+  {% endif %}
+</div>
+
+<form method="get" class="card card-body shadow-sm mb-4">
+  <div class="row g-2">
+    <div class="col-md-6">
+      <input class="form-control" type="search" name="q" value="{{ query }}" placeholder="Search title, author or ISBN">
+    </div>
+    <div class="col-md-4">
+      <select name="category" class="form-select">
+        <option value="">All categories</option>
+        {% for cat in categories %}
+          <option value="{{ cat.pk }}" {% if category_id == cat.pk|stringformat:"s" %}selected{% endif %}>{{ cat.name }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="col-md-2 d-grid">
+      <button class="btn btn-outline-primary"><i class="bi bi-funnel me-1"></i>Filter</button>
+    </div>
+  </div>
+</form>
+
+<p class="text-muted small">{{ page_obj.paginator.count }} book{{ page_obj.paginator.count|pluralize }} found</p>
+
+<div class="row g-3">
+  {% for book in page_obj %}
+    <div class="col-6 col-md-4 col-lg-3">
+      <div class="position-relative h-100">
+        {% include "catalog/_book_card.html" %}
+        <span class="position-absolute top-0 end-0 m-2 badge {% if book.available_copies %}bg-success{% else %}bg-danger{% endif %}">
+          {{ book.available_copies }}/{{ book.total_copies }} available
+        </span>
+      </div>
+    </div>
+  {% empty %}
+    <div class="col-12"><div class="alert alert-light border">No books match your search.</div></div>
+  {% endfor %}
+</div>
+
+{% if page_obj.has_other_pages %}
+<nav class="mt-4">
+  <ul class="pagination justify-content-center">
+    {% if page_obj.has_previous %}
+      <li class="page-item"><a class="page-link" href="?q={{ query }}&category={{ category_id }}&page={{ page_obj.previous_page_number }}">Previous</a></li>
+    {% endif %}
+    <li class="page-item disabled"><span class="page-link">Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span></li>
+    {% if page_obj.has_next %}
+      <li class="page-item"><a class="page-link" href="?q={{ query }}&category={{ category_id }}&page={{ page_obj.next_page_number }}">Next</a></li>
+    {% endif %}
+  </ul>
+</nav>
+{% endif %}
+{% endblock %}
