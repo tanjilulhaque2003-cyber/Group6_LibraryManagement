@@ -1,0 +1,65 @@
+/* Group 6 Library – custom styles on top of Bootstrap 5 */
+:root {
+  --brand: #1f4e79;
+  --brand-dark: #163a5c;
+  --accent: #e8a33d;
+  --surface: #f6f7f9;
+}
+
+body {
+  background: var(--surface);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+main { flex: 1; }
+
+.app-nav { background: var(--brand); }
+.app-footer { background: #fff; border-top: 1px solid #e3e6ea; color: #6c757d; }
+
+.btn-brand { background: var(--brand); border-color: var(--brand); color: #fff; }
+.btn-brand:hover { background: var(--brand-dark); border-color: var(--brand-dark); color: #fff; }
+
+.hero {
+  background: linear-gradient(120deg, var(--brand) 0%, #2d6ea8 100%);
+  color: #fff;
+  border-radius: 1rem;
+  padding: 2.5rem;
+}
+.hero .form-control { border: 0; }
+
+.stat-card { border: 0; border-radius: .9rem; }
+.stat-card .stat-icon {
+  width: 46px; height: 46px; border-radius: 12px;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 1.35rem; background: #e9f0f7; color: var(--brand);
+}
+.stat-card .stat-value { font-size: 1.8rem; font-weight: 700; line-height: 1; }
+
+.card { border-radius: .9rem; border-color: #e3e6ea; }
+.book-card { transition: transform .15s ease, box-shadow .15s ease; height: 100%; }
+.book-card:hover { transform: translateY(-3px); box-shadow: 0 .5rem 1.25rem rgba(0,0,0,.08); }
+.book-cover {
+  aspect-ratio: 2 / 3; object-fit: cover; width: 100%;
+  border-top-left-radius: .9rem; border-top-right-radius: .9rem; background: #dde3ea;
+}
+.book-cover-lg { aspect-ratio: 2 / 3; object-fit: cover; width: 100%; border-radius: .75rem; box-shadow: 0 .5rem 1.5rem rgba(0,0,0,.12); }
+
+.author-avatar {
+  width: 56px; height: 56px; border-radius: 50%; object-fit: cover;
+  background: #e9f0f7; color: var(--brand); font-weight: 700;
+  display: inline-flex; align-items: center; justify-content: center; font-size: 1.2rem;
+}
+.author-avatar-lg { width: 120px; height: 120px; font-size: 2.4rem; }
+
+.page-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .75rem; margin-bottom: 1.25rem; }
+.page-header h1 { font-size: 1.6rem; margin: 0; }
+
+.table thead th { font-size: .8rem; text-transform: uppercase; letter-spacing: .03em; color: #6c757d; }
+.badge-soft-success { background: #d8f3e3; color: #146c43; }
+.badge-soft-warning { background: #fff0d4; color: #9a6206; }
+.badge-soft-danger  { background: #fbdcdc; color: #a52222; }
+.badge-soft-info    { background: #dbeafb; color: #1f4e79; }
+
+.form-card { max-width: 760px; }
+.errorlist { color: #b02a37; list-style: none; padding-left: 0; font-size: .875rem; margin: .25rem 0 0; }

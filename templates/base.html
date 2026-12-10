@@ -1,0 +1,63 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Library{% endblock %} · Group 6 Library</title>
+  <link rel="stylesheet" href="{% static 'vendor/bootstrap/bootstrap.min.css' %}">
+  <link rel="stylesheet" href="{% static 'vendor/bootstrap-icons/bootstrap-icons.min.css' %}">
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark app-nav">
+  <div class="container">
+    <a class="navbar-brand fw-semibold" href="{% url 'home' %}"><i class="bi bi-book-half me-2"></i>UAP Library</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="mainNav">
+      {% with u=request.resolver_match.url_name %}
+      <ul class="navbar-nav me-auto">
+        <li class="nav-item"><a class="nav-link {% if u == 'home' %}active{% endif %}" href="{% url 'home' %}">Home</a></li>
+        <li class="nav-item"><a class="nav-link {% if 'book' in u and 'borrow' not in u %}active{% endif %}" href="{% url 'book_list' %}">Books</a></li>
+        <li class="nav-item"><a class="nav-link {% if 'author' in u %}active{% endif %}" href="{% url 'author_list' %}">Authors</a></li>
+        <li class="nav-item"><a class="nav-link {% if 'member' in u %}active{% endif %}" href="{% url 'member_list' %}">Members</a></li>
+        <li class="nav-item"><a class="nav-link {% if 'borrow' in u %}active{% endif %}" href="{% url 'borrow_list' %}">Borrowing</a></li>
+      </ul>
+      {% endwith %}
+      <ul class="navbar-nav align-items-lg-center gap-lg-2">
+        {% if user.is_authenticated %}
+          {% if user.is_staff %}<li class="nav-item"><a class="nav-link" href="{% url 'admin:index' %}"><i class="bi bi-gear"></i> Admin</a></li>{% endif %}
+          <li class="nav-item"><span class="navbar-text small">Signed in as <strong>{{ user.username }}</strong></span></li>
+          <li class="nav-item">
+            <form method="post" action="{% url 'logout' %}" class="d-inline">{% csrf_token %}
+              <button class="btn btn-sm btn-outline-light">Log out</button>
+            </form>
+          </li>
+        {% else %}
+          <li class="nav-item"><a class="btn btn-sm btn-light" href="{% url 'login' %}">Log in</a></li>
+        {% endif %}
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<main class="container py-4">
+  {% for message in messages %}
+    <div class="alert alert-{% if message.tags == 'error' %}danger{% else %}{{ message.tags }}{% endif %} alert-dismissible fade show" role="alert">
+      {{ message }}
+      <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+  {% endfor %}
+  {% block content %}{% endblock %}
+</main>
+
+<footer class="app-footer py-3 mt-5">
+  <div class="container small d-flex justify-content-between flex-wrap gap-2">
+    <span>Library Management System · CSE 302 Group 6</span>
+    <span>Built with Django</span>
+  </div>
+</footer>
+<script src="{% static 'vendor/bootstrap/bootstrap.bundle.min.js' %}"></script>
+</body>
+</html>

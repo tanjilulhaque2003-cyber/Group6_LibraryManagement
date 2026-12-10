@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 300">
+  <rect width="200" height="300" fill="#dde3ea"/>
+  <g fill="none" stroke="#9aa7b5" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M62 105h76v90H62z"/>
+    <path d="M78 105v90"/>
+  </g>
+  <text x="100" y="230" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" fill="#7b8794">No cover</text>
+</svg>
